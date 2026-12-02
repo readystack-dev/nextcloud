@@ -1,6 +1,6 @@
 # GENERATED L-009 hermetic PHP build on Ubuntu's own packages (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned ubuntu:24.04; vendored app source + the deb closure (Ubuntu's PHP 8.3, its extensions, Apache, runtime debs).
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV DEBIAN_FRONTEND=noninteractive APACHE_RUN_USER=www-data APACHE_RUN_GROUP=www-data APACHE_DOCUMENT_ROOT=/var/www/html PHP_MEMORY_LIMIT=512M PHP_UPLOAD_LIMIT=512M NEXTCLOUD_DATA_DIR=/var/www/html/data
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     set --; for f in /tmp/debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -33,7 +33,7 @@ RUN chmod 0755 /usr/local/bin/apache2-foreground && \
 RUN for sapi in apache2 cli; do \
       PHP_INI_SCAN_DIR=/etc/php/8.3/$sapi/conf.d php -c /etc/php/8.3/$sapi/php.ini -r '$m = array_map("strtolower", array_merge(get_loaded_extensions(), get_loaded_extensions(true))); $x = array_diff(array_slice($argv, 1), $m); if ($x) { fwrite(STDERR, "missing PHP extensions: " . implode(", ", $x) . "\n"); exit(1); }' "apcu" "ctype" "curl" "dom" "fileinfo" "gd" "libxml" "mbstring" "openssl" "pdo" "posix" "session" "simplexml" "xml" "xmlreader" "xmlwriter" "zip" "zlib" "intl" "gmp" "bcmath" "exif" "pcntl" "sysvsem" "zend opcache" "pdo_sqlite" "sqlite3" || { echo "for the $sapi configuration"; exit 1; }; \
     done
-ARG SOURCE_DATE_EPOCH=1795672791
+ARG SOURCE_DATE_EPOCH=1796191658
 RUN (getent passwd www-data >/dev/null 2>&1 || (groupadd -r www-data && useradd -r -g www-data -d /var/www/html www-data)) && \
     mkdir -p /var/www/html/data /var/www/html/config /var/run/apache2 /var/lock/apache2 /var/log/apache2 && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -67,13 +67,18 @@ RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh
 RUN phpenmod nextcloud && sed -ri 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf && a2enmod rewrite headers env dir mime setenvif && chmod +x /var/www/html/occ && mkdir -p /var/www/html/data /var/www/html/config /var/run/apache2 /var/lock/apache2 /var/log/apache2 && chown -R www-data:www-data /var/www/html /var/run/apache2 /var/lock/apache2 /var/log/apache2
 RUN chown -R www-data:www-data /var/www/html/data /var/www/html/config /var/run/apache2 /var/lock/apache2 /var/log/apache2
 LABEL org.opencontainers.image.title="Nextcloud"
-LABEL org.opencontainers.image.source="https://github.com/nextcloud/server"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/nextcloud"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-or-later"
-LABEL org.opencontainers.image.version="v35.0.3-CE-ubuntu24.04-r6"
+LABEL org.opencontainers.image.version="v35.0.3-CE-ubuntu24.04-r7"
 LABEL org.opencontainers.image.description="Nextcloud Server — a self-hosted, AGPL-licensed content-collaboration platform (files, sharing, calendar, contacts; PHP/Apache)."
-LABEL org.opencontainers.image.vendor="Nextcloud GmbH"
+LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL com.readystack.license.disclosure="This image includes Nextcloud Server (https://github.com/nextcloud/server), licensed under AGPL-3.0-or-later. Modifications: the build deletes tests/, build/, .github/, .devcontainer/, contribute/, .idea/ and .tx/ (1,326 files a running server does not use, all listed in upstream's own .nextcloudignore as files removed at build time), and raises symfony/http-foundation from v7.4.21 to v7.4.23 inside the bundled 3rdparty composer tree (composer update: its composer.lock, composer/installed.json, composer/installed.php and the package's own files); full diff at https://readystack.dev/source/nextcloud/v35.0.3/nextcloud-v35.0.3-readystack.patch. Other security patches are applied only via vendored updates to upstream-published apt dependencies (unmodified). ReadyStack license holders have access to the image build recipe and patched-package manifest on request via contact@readystack.dev."
 LABEL org.opencontainers.image.revision="7764ef4927e5f85071e495ce7602ccd247bb6b30"
+LABEL readystack.upstream.source="https://github.com/nextcloud/server"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/nextcloud"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/nextcloud#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
+LABEL readystack.upstream.vendor="Nextcloud GmbH"
 HEALTHCHECK --interval=5s --timeout=120s --start-period=60s \
   CMD curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/status.php || exit 1
 USER www-data

@@ -2,7 +2,7 @@
 # VENDOR STAGE (online): clone the app (+ its vendored deps) and download ONE deb closure — the base's
 # updates + Ubuntu's PHP 8.3, its extensions, Apache and the other runtime packages — into ./vendored,
 # for a hermetic --network=none offline install.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS phpvendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS phpvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends git unzip ca-certificates php8.3-cli php8.3-curl php8.3-mbstring php8.3-xml php8.3-gd php8.3-intl php8.3-zip php8.3-gmp php8.3-bcmath php8.3-sqlite3 php8.3-apcu && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2.11.1@sha256:537fb03057ed901ae06bde7ef25af348903485ae1acc7fc789b80d8bac666f35 /usr/bin/composer /usr/local/bin/composer
@@ -15,7 +15,7 @@ RUN cd /src/3rdparty && export COMPOSER_ALLOW_SUPERUSER=1 && \
     composer dump-autoload --no-interaction && \
     php -r '$w=["symfony/http-foundation"=>"7.4.23"]; $c=json_decode(file_get_contents("composer.json"),true); $vd=$c["config"]["vendor-dir"]??"vendor"; $j=json_decode(file_get_contents("$vd/composer/installed.json"),true); $g=[]; foreach(($j["packages"]??$j) as $p){$g[$p["name"]]=$p["version_normalized"];} foreach($w as $n=>$v){$h=$g[$n]??"absent"; if($h!==$v && strpos($h,$v.".")!==0){fwrite(STDERR,"$n is $h, not $v\n"); exit(1);}}'
 RUN rm -rf /src/.git /src/.github /src/.devcontainer /src/.tx /src/.idea /src/tests /src/cypress /src/build /src/contribute /src/updater
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS debvendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS debvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
     apt-get -y --download-only --no-install-recommends dist-upgrade && \

@@ -76,9 +76,9 @@
       "reason": "USN-8846-2: libheif1 1.17.6-1ubuntu4.9 -> 1.17.6-1ubuntu4.10"
     },
     {
-      "min_version": "2.6.1-2ubuntu0.7",
+      "min_version": "2.6.1-2ubuntu0.8",
       "package": "libexpat1",
-      "reason": "USN-9196-1: libexpat1 2.6.1-2ubuntu0.6 -> 2.6.1-2ubuntu0.7"
+      "reason": "USN-9276-1: libexpat1 2.6.1-2ubuntu0.7 -> 2.6.1-2ubuntu0.8"
     },
     {
       "min_version": "1.20.1-6ubuntu2.12",
@@ -99,10 +99,25 @@
       "min_version": "1.20.1-6ubuntu2.12",
       "package": "libkrb5support0",
       "reason": "USN-9202-1: libkrb5support0 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12"
+    },
+    {
+      "min_version": "74.2-1ubuntu3.2",
+      "package": "libicu74",
+      "reason": "UBUNTU-CVE-2025-5222: libicu74 74.2-1ubuntu3.1 -> 74.2-1ubuntu3.2"
+    },
+    {
+      "min_version": "2.1.28+dfsg1-5ubuntu3.2",
+      "package": "libsasl2-2",
+      "reason": "USN-9275-1: libsasl2-2 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2"
+    },
+    {
+      "min_version": "2.1.28+dfsg1-5ubuntu3.2",
+      "package": "libsasl2-modules-db",
+      "reason": "USN-9275-1: libsasl2-modules-db 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2"
     }
   ],
   "build_method": "source-rebuild-php",
-  "chain_id": 1284,
+  "chain_id": 1359,
   "dep_bumps": [
     {
       "dir": "3rdparty",
@@ -114,7 +129,7 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -279,9 +294,9 @@
     ],
     "ref": "v35.0.3",
     "repo": "https://github.com/nextcloud/server",
-    "source_date_epoch": 1795672791,
+    "source_date_epoch": 1796191658,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v35.0.3-CE-ubuntu24.04-r6 was cut (2026-11-26T05:59:51Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7764ef4927e5, dated 2026-11-12T13:17:44Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v35.0.3-CE-ubuntu24.04-r7 was cut (2026-12-02T06:07:38Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7764ef4927e5, dated 2026-11-12T13:17:44Z (source.commit_epoch).",
     "submodule_init_cmd": "git submodule update --init --recursive --depth 1 3rdparty",
     "submodules": [
       "3rdparty"
