@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796191658,
-    "tree_hash": "sha256:4c475a9a1f34554a3933577b29f3304cf4f453fa4291d9cc61e2ee644ef740b1"
+    "source_date_epoch": 1796396749,
+    "tree_hash": "sha256:a3b72216207e65221f0f66cafcbe09a221c09a4e87cb1683e940bfe9ea0ba048"
   },
   "probe": {
     "http_path": "/status.php",
@@ -26,8 +26,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:1074953bb1f07c1335c66f0c17265cc0c7e8566d4313176e6a37dfefdc13cf8f",
-    "image_manifest_digest": "sha256:d85abe3dac93bee7bebd6938394299c55de23b16b21a5c2ad5dd8a234ac3ddc5",
-    "name": "docker.io/readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r7"
+    "config_digest": "sha256:275b7f6b06a56992424bd2a7ab8c1cb1949e62061b31519945ea6a4de1139b49",
+    "image_manifest_digest": "sha256:d8ef337f793ec7d45c032b9244a4cd28cfc2c95b8080d555515613579e5cbd05",
+    "name": "docker.io/readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r8"
   }
 }
