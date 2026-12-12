@@ -1,4 +1,4 @@
-# Provenance — Nextcloud (`v35.0.3-CE-ubuntu24.04-r9`)
+# Provenance — Nextcloud (`v35.0.3-CE-ubuntu24.04-r10`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-php`; base image `ubuntu:24.04`
 - Built with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796797369` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796882475` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r9` — index digest `sha256:99411e7567dcfe9d921504d3b5924ccf2a0dc6e8c95a38e384802b6829653ca3` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:ae20abd4cf776b8071d5e4492fa4c0418781a0786330e7dd046aa9c479283ab0` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r10` — index digest `sha256:35f3c6a2a551e688696247c1285e3a3c6ea8d4f9625752ade08fd1cf845ce129` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:4a90b525acea8cc9ba0209b230cf3ffcc4c4fed48ee48b85f033f6f8e979b760` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r9`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r10`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r9.trail.json`, published beside this archive and signed with the release key (`ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r9.trail.json.sigstore`), and readable at https://readystack.dev/products/nextcloud/trail/v35.0.3-CE-ubuntu24.04-r9.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r10.trail.json`, published beside this archive and signed with the release key (`ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r10.trail.json.sigstore`), and readable at https://readystack.dev/products/nextcloud/trail/v35.0.3-CE-ubuntu24.04-r10.
 

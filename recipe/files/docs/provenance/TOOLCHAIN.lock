@@ -21,24 +21,24 @@
       "reason": "CVE-2026-103111, CVE-2026-86145, CVE-2026-89156, CVE-2026-89157 \u2026: libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2"
     },
     {
-      "min_version": "2.4.58-1ubuntu8.19",
+      "min_version": "2.4.58-1ubuntu8.21",
       "package": "apache2",
-      "reason": "UBUNTU-CVE-2026-119618: apache2 2.4.58-1ubuntu8.18 -> 2.4.58-1ubuntu8.19"
+      "reason": "UBUNTU-CVE-2026-137827: apache2 2.4.58-1ubuntu8.20 -> 2.4.58-1ubuntu8.21"
     },
     {
-      "min_version": "2.4.58-1ubuntu8.19",
+      "min_version": "2.4.58-1ubuntu8.21",
       "package": "apache2-bin",
-      "reason": "UBUNTU-CVE-2026-119618: apache2-bin 2.4.58-1ubuntu8.18 -> 2.4.58-1ubuntu8.19"
+      "reason": "UBUNTU-CVE-2026-137827: apache2-bin 2.4.58-1ubuntu8.20 -> 2.4.58-1ubuntu8.21"
     },
     {
-      "min_version": "2.4.58-1ubuntu8.19",
+      "min_version": "2.4.58-1ubuntu8.21",
       "package": "apache2-data",
-      "reason": "UBUNTU-CVE-2026-119618: apache2-data 2.4.58-1ubuntu8.18 -> 2.4.58-1ubuntu8.19"
+      "reason": "UBUNTU-CVE-2026-137827: apache2-data 2.4.58-1ubuntu8.20 -> 2.4.58-1ubuntu8.21"
     },
     {
-      "min_version": "2.4.58-1ubuntu8.19",
+      "min_version": "2.4.58-1ubuntu8.21",
       "package": "apache2-utils",
-      "reason": "UBUNTU-CVE-2026-119618: apache2-utils 2.4.58-1ubuntu8.18 -> 2.4.58-1ubuntu8.19"
+      "reason": "UBUNTU-CVE-2026-137827: apache2-utils 2.4.58-1ubuntu8.20 -> 2.4.58-1ubuntu8.21"
     },
     {
       "min_version": "5.38.2-3.2ubuntu0.7",
@@ -66,14 +66,14 @@
       "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
     },
     {
-      "min_version": "1.17.6-1ubuntu4.10",
+      "min_version": "1.17.6-1ubuntu4.11",
       "package": "libheif-plugin-aomdec",
-      "reason": "USN-8846-2: libheif-plugin-aomdec 1.17.6-1ubuntu4.9 -> 1.17.6-1ubuntu4.10"
+      "reason": "UBUNTU-CVE-2026-142502: libheif-plugin-aomdec 1.17.6-1ubuntu4.10 -> 1.17.6-1ubuntu4.11"
     },
     {
-      "min_version": "1.17.6-1ubuntu4.10",
+      "min_version": "1.17.6-1ubuntu4.11",
       "package": "libheif1",
-      "reason": "USN-8846-2: libheif1 1.17.6-1ubuntu4.9 -> 1.17.6-1ubuntu4.10"
+      "reason": "UBUNTU-CVE-2026-142502: libheif1 1.17.6-1ubuntu4.10 -> 1.17.6-1ubuntu4.11"
     },
     {
       "min_version": "2.6.1-2ubuntu0.9",
@@ -127,7 +127,7 @@
     }
   ],
   "build_method": "source-rebuild-php",
-  "chain_id": 1541,
+  "chain_id": 1577,
   "dep_bumps": [
     {
       "dir": "3rdparty",
@@ -304,9 +304,9 @@
     ],
     "ref": "v35.0.3",
     "repo": "https://github.com/nextcloud/server",
-    "source_date_epoch": 1796797369,
+    "source_date_epoch": 1796882475,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v35.0.3-CE-ubuntu24.04-r9 was cut (2026-12-09T06:22:49Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7764ef4927e5, dated 2026-11-12T13:17:44Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v35.0.3-CE-ubuntu24.04-r10 was cut (2026-12-10T06:01:15Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7764ef4927e5, dated 2026-11-12T13:17:44Z (source.commit_epoch).",
     "submodule_init_cmd": "git submodule update --init --recursive --depth 1 3rdparty",
     "submodules": [
       "3rdparty"

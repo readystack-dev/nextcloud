@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fnextcloud-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/nextcloud) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/nextcloud)](https://hub.docker.com/r/readystack/nextcloud) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/nextcloud) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fnextcloud-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/nextcloud) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/nextcloud)](https://hub.docker.com/r/readystack/nextcloud)
 
 # Nextcloud: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r9`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r10`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v35.0.3-CE-ubuntu24.04-r9](https://github.com/readystack-dev/nextcloud/releases/tag/v35.0.3-CE-ubuntu24.04-r9)
-- Image: [`docker.io/readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r9`](https://hub.docker.com/r/readystack/nextcloud/tags), manifest digest `sha256:ae20abd4cf776b8071d5e4492fa4c0418781a0786330e7dd046aa9c479283ab0`
+- Release: [v35.0.3-CE-ubuntu24.04-r10](https://github.com/readystack-dev/nextcloud/releases/tag/v35.0.3-CE-ubuntu24.04-r10)
+- Image: [`docker.io/readystack/nextcloud:v35.0.3-CE-ubuntu24.04-r10`](https://hub.docker.com/r/readystack/nextcloud/tags), manifest digest `sha256:35f3c6a2a551e688696247c1285e3a3c6ea8d4f9625752ade08fd1cf845ce129`
 - Product page: https://readystack.dev/products/nextcloud
-- Source and build recipe: https://readystack.dev/products/nextcloud/recipe
-- Build trail: https://readystack.dev/products/nextcloud/trail/v35.0.3-CE-ubuntu24.04-r9
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=nextcloud
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A small firm wants its documents off personal laptops and in one 
 
 From the upstream project's own description: https://github.com/nextcloud/server.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 140 packages with copyleft licences (AGPL, GPL, LGPL, MPL), 135 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component). AGPL: icewind/searchdav, nextcloud/lognormalizer.
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`www-data`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-09; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/nextcloud.
-
 Nextcloud is distributed under its upstream licence (AGPL-3.0-or-later); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [v35.0.3-CE-ubuntu24.04-r9 release](https://github.com/readystack-dev/nextcloud/releases/tag/v35.0.3-CE-ubuntu24.04-r9): `ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r9.tar.gz` (374.1 MB), SHA-256 `e45b00284f1d3ff26a33e1328607a66e1bb78325bcf776a1e30d69f79c8fa713`.
+From the [v35.0.3-CE-ubuntu24.04-r10 release](https://github.com/readystack-dev/nextcloud/releases/tag/v35.0.3-CE-ubuntu24.04-r10): `ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r10.tar.gz` (375.4 MB), SHA-256 `5a94b0ef4ff2adb333171403472f8baa5a12738ca99bea30cb6131507379510a`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r9.rebuild.json.sigstore ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r9.rebuild.json
+  --bundle ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r10.rebuild.json.sigstore ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r10.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r9.tar.gz
-cd v35.0.3-CE-ubuntu24.04-r9
+tar -xpzf ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r10.tar.gz
+cd v35.0.3-CE-ubuntu24.04-r10
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r9.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-nextcloud-v35.0.3-CE-ubuntu24.04-r10.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
